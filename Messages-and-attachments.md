@@ -1,5 +1,17 @@
 Open **Messages** and tap an existing conversation. You see the newest page, with the latest message just above the composer. You can reply with text. Older pages, edits, reactions, and file uploads have no mobile controls yet.
 
+## Read and reply
+
+1. In **Messages**, tap the name of a conversation. A number beside the name shows unread messages.
+2. Wait while the chat says **Decrypting messages…**. The newest message appears just above the composer.
+3. Tap **Message** and enter some text.
+4. Tap **Send**. The button is unavailable while history loads, a send is pending, or the draft contains only spaces.
+5. Tap **‹ Back** to return to the conversation list.
+
+A chat with no messages shows **No messages yet. Say hello.** The list and an empty chat have different starting points. If the conversation itself exists, you can send the first text from that open chat. A phone showing **No conversations yet.** needs a conversation created on another client first.
+
+The screen adjusts the composer when the keyboard appears. A failed send restores its text unless you already started a newer draft. If you lose the socket, reopen the conversation before you retry.
+
 ## Open something you received
 
 | What arrived | What to do |
@@ -10,14 +22,20 @@ Open **Messages** and tap an existing conversation. You see the newest page, wit
 | Text or Markdown file | Eligible files up to 1 MiB show a plain-text preview. Tap **Expand** for more. Use the whole file if you need the rest. |
 | Other file | On iOS, tap the card to open a supported file in Quick Look. On Android, hold the card for share or save. |
 
-The app handles files up to 256 MiB. Some legacy formats have a lower limit. A received GIF message and an attached animated image look similar. Only the attachment has the file-sharing action.
+Files up to 64 MiB can load automatically when their type permits it. Larger photos or videos ask first. Above 256 MiB, the app cannot open or share the file. Some legacy formats have a lower limit. A photo above 24 million pixels appears as a file card even when its download fits. A received GIF message and an attached animated image look similar. Only the attachment has the file-sharing action.
+
+## Read a text preview
+
+A plain-text or Markdown attachment up to 1 MiB can show a preview under its label. The collapsed view displays up to nine lines from the first 2,048 characters. A long preview offers **Expand** and then **Collapse**. The expanded text stops at 65,536 characters. Markdown appears as source, so a heading still has its `#`.
+
+Use the share or save action for the whole file, even if the preview shows only part. If the phone cannot read the preview, it shows the file card.
 
 ## Share or save a copy
 
 For touch input, press and hold the attachment. For a loaded video, hold the label above the player. With a screen reader, use the **Share or save** action.
 
 * On iOS, choose a destination in the share sheet.
-* On Android, choose **Share…** or **Save to phone…**. To save, select a destination in the system file picker.
+* On Android, choose **Share…** or **Save to phone…**. To save, select a destination in the system file picker. Canceling the choice leaves the file unshared. If the app has not downloaded it yet, canceling the menu starts no download.
 
 That destination gets a readable copy. Logging out of Concord clears the app's temporary files. It cannot remove a copy you already saved or shared.
 
