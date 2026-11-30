@@ -1,36 +1,31 @@
 Welcome to the Concord Voice Mobile wiki!
 
-The mobile app brings Concord Voice to iOS and Android. It is in early development and is not in the App Store or Google Play yet.
-iOS comes first, and Android follows.
+You can build the iOS or Android app, sign in to your server, and reply to an existing direct message. Both apps encrypt the text on your phone. If someone sends you a photo, video, or document, you can open it there too.
 
-## What works today (iOS)
+## What you can use
 
-* Sign-in, including code-based multi-factor authentication.
-* Face ID or Touch ID to unlock your saved session on the next launch.
-* Direct messages in existing conversations. Your phone encrypts each message before it leaves, and decrypts new ones as they arrive.
+| Feature | What you see |
+| --- | --- |
+| Sign-in | Use your server address, email, password, and a code if your account requires one. A supported phone can remember the session behind biometrics. |
+| Messages | Read the newest page of an existing conversation. New messages appear while it stays open. Send a text reply from the composer. |
+| Files and GIFs | View incoming attachments. Animated content follows your settings. Share or save a decrypted copy when you choose. |
+| You | Log out and clear the app's saved session. |
 
-On iOS, the encryption runs in native code and private keys stay in the Keychain. The JavaScript side only holds handles to them.
-
-## Not built yet
-
-* Servers, channels, and alerts.
-* Voice and video.
-* Starting a new DM, older message pages, edits, reactions, and attachments.
-* Passkey (WebAuthn) sign-in.
-* Push notifications.
-* The Android encryption module. Until it lands, Android cannot open encrypted messages.
-
-## Supported versions
-
-| Platform | Minimum | Tested on |
-| --- | --- | --- |
-| iOS | 16.0, best effort | Simulators from iOS 17.5 up |
-| Android | API 26 (Android 8.0) | API 36 emulator |
-
-"Best effort" means the app should run there, but nobody has tested it there. Your mileage may vary.
+**Servers** and **Alerts** show “Coming next.” Mobile has no calling screen, push notifications, passkey sign-in, or attachment upload. Start a new DM from another Concord client first. Then open **Messages** on the phone.
 
 ## Guides
 
-* **[Building from source](https://github.com/Concord-Voice/Mobile/wiki/Building-from-Source)** - Run the app in a simulator or on your own device.
+* [Building from source](https://github.com/Concord-Voice/Mobile/wiki/Building-from-Source) covers local installation and the server connection.
+* [How it works](https://github.com/Concord-Voice/Mobile/wiki/How-it-works) follows the session, the device keys, and a message.
+* [Messages and attachments](https://github.com/Concord-Voice/Mobile/wiki/Messages-and-attachments) covers previews, sharing, and what to do when a conversation disconnects.
+
+## Supported versions
+
+| Platform | Build minimum | Runtime coverage |
+| --- | --- | --- |
+| iOS | 16.0, best effort | Historical simulator tests start at 17.5. Each native run names its simulator version. |
+| Android | API 26 (Android 8.0) | The native workflow uses an API 36 emulator. |
+
+The minimum tells you what the app targets. For a particular build, check the runtime recorded in its [native validation run](https://github.com/Concord-Voice/Mobile/actions/workflows/mobile-native.yml).
 
 Looking for the desktop app? See the [Desktop wiki](https://github.com/Concord-Voice/Desktop/wiki).

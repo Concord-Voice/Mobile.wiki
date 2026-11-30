@@ -1,24 +1,37 @@
-Run the mobile app from this repository. You need a Mac for iOS. Android builds work on macOS or Linux.
+Run the mobile app from the [Mobile repository](https://github.com/Concord-Voice/Mobile). You need a Mac for iOS. Android builds work on macOS or Linux.
 
 ## You need
 
-* Node.js 22.13 or later in 22.x, 24.3 or later in 24.x, or Node 26.
-* For iOS: Xcode, and Ruby 3.2 or newer. The Ruby that ships with macOS is too old, so install one with Homebrew or rbenv.
-* For Android: Android Studio and an SDK with API 36.
+* Use Node.js 22.13 or later in 22.x, 24.3 or later in 24.x, or Node 26 or later.
+* For iOS, install Xcode and Ruby 3.2 or newer. Use a Ruby installation that can run the Bundler version in `Gemfile.lock`.
+* For Android, install Android Studio and the Android SDK. The native workflow uses JDK 21, compile SDK 37, and build tools 37.0.0. Its emulator runs API 36. See the [native toolchain settings](https://github.com/Concord-Voice/Mobile/blob/main/.github/workflows/mobile-native.yml) for the matching NDK and CMake versions.
 
 ## Build and run
 
+From the root of your checkout, install the locked JavaScript dependencies and run the checks.
+
 ```sh
 npm ci
-npm test && npm run typecheck && npm run lint
-npm start                                           # Metro, in its own terminal
-cd ios && bundle install && bundle exec pod install && cd ..
-npm run ios                                         # or: npm run android
+npm test
+npm run typecheck
+npm run lint
 ```
 
-## Android debug key
+In one terminal, start Metro and leave it running.
 
-The repository refuses keystore files, so make a local debug key once:
+```sh
+npm start
+```
+
+For iOS, run these commands from the checkout in a second terminal.
+
+```sh
+bundle install
+(cd ios && bundle exec pod install)
+npm run ios
+```
+
+For Android, start an emulator or connect your development phone. If this checkout lacks a debug keystore, generate a local debug key once.
 
 ```sh
 keytool -genkeypair -keystore android/app/debug.keystore -storepass android \
@@ -26,23 +39,36 @@ keytool -genkeypair -keystore android/app/debug.keystore -storepass android \
   -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
 ```
 
+Run the app from the checkout in the second terminal.
+
+```sh
+npm run android
+```
+
+The debug key stays on your machine. The unsigned Android release build in CI serves a different purpose.
+
 ## Point it at a server
 
-The app connects with the origin `app://concord-mobile`. A server must list that origin in its `ALLOWED_ORIGINS` setting, or it refuses the connection.
+1. In **Server**, enter your control-plane address, such as `https://chat.example.com`. The app adds `/api/v1`.
+2. Enter the email address and password for an existing account on that server.
+3. Tap **Log in**. If your account requires a code, choose one of the methods the server offers.
+4. Open **Messages** and select an existing conversation.
+
+If login works but a chat cannot open its socket, check the server's `ALLOWED_ORIGINS`. The mobile WebSocket sends the exact origin `app://concord-mobile`. Keep it in the list when you customize the server configuration. See the [socket implementation](https://github.com/Concord-Voice/Mobile/blob/main/src/core/socket.ts).
 
 ## Good to know
 
-* App Attest does not work in the iOS simulator, so attestation checks fail there.
-* Release builds are unsigned on purpose until a release key exists.
-* Only accounts that use Argon2id key derivation can unlock. An older account gets a clear error instead.
+* App Attest needs a supported physical iOS device. A simulator cannot complete a server request that requires a fresh proof.
+* An account must use Argon2id to unlock its keys here. An older key format gets a distinct error.
+* To see which checks ran for a build, open its [native validation run](https://github.com/Concord-Voice/Mobile/actions/workflows/mobile-native.yml).
 
 ## Before you open a pull request
 
-Set up the local checks:
+Install the local checks from the checkout.
 
 ```sh
 pipx install pre-commit
 pre-commit install --hook-type pre-commit --hook-type commit-msg
 ```
 
-Semgrep needs `python3.9`, and TruffleHog needs a local `trufflehog` binary (`brew install trufflehog`). The [README](https://github.com/Concord-Voice/Mobile#readme) has the full detail on native validation.
+Semgrep needs `python3.9`. TruffleHog needs a local `trufflehog` binary (`brew install trufflehog` on macOS). The [README](https://github.com/Concord-Voice/Mobile#readme) explains native validation.
