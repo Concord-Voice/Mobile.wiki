@@ -28,4 +28,4 @@ The app can answer an App Attest challenge on a supported physical iOS device. A
 
 See the [typed bridge](https://github.com/Concord-Voice/Mobile/blob/main/src/ConcordCrypto.ts) and [platform implementations](https://github.com/Concord-Voice/Mobile/tree/main/native/ConcordCrypto).
 
-For the component map and protocol details behind this guide, read the [Mobile architecture reference](https://github.com/Concord-Voice/Mobile/blob/e3953d5e4ebadcc0912a5fd0217efe842247fea4/docs/architecture.md).
+For the component map and protocol details behind this guide, read the [Mobile architecture reference](https://github.com/Concord-Voice/Mobile/blob/main/docs/architecture.md).
